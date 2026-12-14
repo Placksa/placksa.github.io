@@ -144,7 +144,7 @@ const client = new StreamerbotClient({
       console.log(`✅ Streamer.bot connected to ${sbAddress}:${sbPort}`)
       console.debug(data);
       showSuccess("streamerbot");
-      updateStatus();
+      // updateStatus();
     }
     connectKickPusher();
   },
@@ -154,7 +154,7 @@ const client = new StreamerbotClient({
       streamerbotConnected = false;
       console.warn("❌ Streamer.bot disconnected");
       showDisconnect("streamerbot")
-      updateStatus();
+      // updateStatus();
     }
   }
 });
@@ -197,7 +197,7 @@ youtubeEvents.forEach(event =>
 );
 
 if (!usingTikfinity) {
-  client.on("General.Custom", (response) => {
+  client.on("Custom.CodeEvent", (response) => {
     const eventName = response.data.eventName;
     const data = response.data?.args ?? {};
     
@@ -472,7 +472,7 @@ async function TwitchEvent(event, data) {
 
     case "Raid":
       if (!twitchRaid) return;
-      username = data.raider.name ??  data.from_broadcaster_user_login;
+      username = data.raider?.name ?? data.from_broadcaster_user_name;
       message = `Raiding with a party of <strong>${data.viewers}</strong>!`;
       break;
 
@@ -865,16 +865,16 @@ function showNextToast() {
 // ======================
 // UI: Update Wait Status
 // ======================
-function updateStatus() {
-  const waitingEl = document.getElementById("waiting-status");
+// function updateStatus() {
+//   const waitingEl = document.getElementById("waiting-status");
 
-  if (streamerbotConnected || tikfinityConnected) {
-    waitingEl.classList.add("fade-out");
-    setTimeout(() => waitingEl.classList.add("hidden"), 1000); // hide after fade
-  } else {
-    waitingEl.classList.remove("hidden", "fade-out");
-  }
-}
+//   if (streamerbotConnected || tikfinityConnected) {
+//     waitingEl.classList.add("fade-out");
+//     setTimeout(() => waitingEl.classList.add("hidden"), 1000); // hide after fade
+//   } else {
+//     waitingEl.classList.remove("hidden", "fade-out");
+//   }
+// }
 
 
 function showSuccess(source) {
